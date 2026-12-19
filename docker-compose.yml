@@ -1,0 +1,96 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: fpd-postgres
+    env_file:
+      - .env
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./sql/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  mlflow:
+    build:
+      context: .
+      dockerfile: Dockerfile.ml
+    container_name: fpd-mlflow
+    command: >
+      mlflow server
+      --host 0.0.0.0
+      --port 5000
+      --backend-store-uri sqlite:////mlflow/mlflow.db
+      --default-artifact-root /mlflow/artifacts
+    ports:
+      - "${MLFLOW_PORT:-5000}:5000"
+    volumes:
+      - ./mlruns:/mlflow
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  ml-worker:
+    build:
+      context: .
+      dockerfile: Dockerfile.ml
+    profiles: ["pipeline"]
+    env_file:
+      - .env
+    volumes:
+      - .:/app
+      - ./mlruns:/mlflow
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mlflow:
+        condition: service_healthy
+
+  ml-inference:
+    build:
+      context: .
+      dockerfile: Dockerfile.ml
+    container_name: fpd-ml-inference
+    command: uvicorn src.inference_service:app --host 0.0.0.0 --port 8001
+    env_file:
+      - .env
+    volumes:
+      - .:/app
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8001/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  rust-gateway:
+    build:
+      context: ./server_rust
+      dockerfile: Dockerfile
+    container_name: fpd-rust-gateway
+    environment:
+      INFERENCE_URL: ${INFERENCE_URL:-http://ml-inference:8001}
+      ARTIFACTS_DIR: /app/artifacts
+      PORT: "8080"
+      FN_COST_IDR: ${FN_COST_IDR:-12750000}
+      FP_COST_IDR: ${FP_COST_IDR:-1800000}
+    ports:
+      - "${APP_PORT:-8080}:8080"
+    volumes:
+      - ./artifacts:/app/artifacts:ro
+    depends_on:
+      ml-inference:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pg_data:

@@ -1,0 +1,207 @@
+{
+  "mode": "holdout_baseline",
+  "reference_rows": 24000,
+  "incoming_rows": 6000,
+  "alert_count": 0,
+  "alerts": [],
+  "results": [
+    {
+      "feature": "risk_probability",
+      "psi": 0.00671,
+      "status": "STABLE",
+      "bins": 10
+    },
+    {
+      "feature": "credit_to_goods_ratio",
+      "psi": 0.00373,
+      "status": "STABLE",
+      "bins": 8
+    },
+    {
+      "feature": "amt_annuity",
+      "psi": 0.00335,
+      "status": "STABLE",
+      "bins": 10
+    },
+    {
+      "feature": "income_per_family_member",
+      "psi": 0.00327,
+      "status": "STABLE",
+      "bins": 10
+    },
+    {
+      "feature": "amt_credit",
+      "psi": 0.00302,
+      "status": "STABLE",
+      "bins": 10
+    },
+    {
+      "feature": "loan_to_income_ratio",
+      "psi": 0.00286,
+      "status": "STABLE",
+      "bins": 10
+    },
+    {
+      "feature": "ext_source_mean",
+      "psi": 0.00269,
+      "status": "STABLE",
+      "bins": 10
+    },
+    {
+      "feature": "amt_goods_price",
+      "psi": 0.00248,
+      "status": "STABLE",
+      "bins": 10
+    },
+    {
+      "feature": "age_years",
+      "psi": 0.00226,
+      "status": "STABLE",
+      "bins": 10
+    },
+    {
+      "feature": "ext_source_min",
+      "psi": 0.00216,
+      "status": "STABLE",
+      "bins": 10
+    },
+    {
+      "feature": "id_publish_years",
+      "psi": 0.00214,
+      "status": "STABLE",
+      "bins": 10
+    },
+    {
+      "feature": "phone_change_days",
+      "psi": 0.00189,
+      "status": "STABLE",
+      "bins": 9
+    },
+    {
+      "feature": "amt_income_total",
+      "psi": 0.00161,
+      "status": "STABLE",
+      "bins": 10
+    },
+    {
+      "feature": "estimated_term_months",
+      "psi": 0.00153,
+      "status": "STABLE",
+      "bins": 10
+    },
+    {
+      "feature": "employment_to_age_ratio",
+      "psi": 0.00142,
+      "status": "STABLE",
+      "bins": 10
+    },
+    {
+      "feature": "annuity_to_income_ratio",
+      "psi": 0.00098,
+      "status": "STABLE",
+      "bins": 10
+    },
+    {
+      "feature": "employment_years",
+      "psi": 0.00066,
+      "status": "STABLE",
+      "bins": 10
+    },
+    {
+      "feature": "bureau_enquiry_velocity_ratio",
+      "psi": 0.00014,
+      "status": "STABLE",
+      "bins": 2
+    },
+    {
+      "feature": "ext_source_missing_count",
+      "psi": 0.0001,
+      "status": "STABLE",
+      "bins": 3
+    },
+    {
+      "feature": "device_income_ratio_to_avg",
+      "psi": 8e-05,
+      "status": "STABLE",
+      "bins": 2
+    },
+    {
+      "feature": "bureau_enquiries_recent",
+      "psi": 2e-05,
+      "status": "STABLE",
+      "bins": 2
+    },
+    {
+      "feature": "is_unemployed_anomaly",
+      "psi": 0.0,
+      "status": "STABLE",
+      "bins": 1
+    },
+    {
+      "feature": "region_rating_client",
+      "psi": 0.0,
+      "status": "STABLE",
+      "bins": 2
+    },
+    {
+      "feature": "flag_document_3",
+      "psi": 0.0,
+      "status": "STABLE",
+      "bins": 1
+    },
+    {
+      "feature": "flag_work_phone",
+      "psi": 0.0,
+      "status": "STABLE",
+      "bins": 1
+    },
+    {
+      "feature": "flag_phone",
+      "psi": 0.0,
+      "status": "STABLE",
+      "bins": 1
+    },
+    {
+      "feature": "flag_email",
+      "psi": 0.0,
+      "status": "STABLE",
+      "bins": 1
+    },
+    {
+      "feature": "device_apps_24h",
+      "psi": 0.0,
+      "status": "STABLE",
+      "bins": 1
+    },
+    {
+      "feature": "device_apps_7d",
+      "psi": 0.0,
+      "status": "STABLE",
+      "bins": 1
+    },
+    {
+      "feature": "phone_apps_7d",
+      "psi": 0.0,
+      "status": "STABLE",
+      "bins": 1
+    },
+    {
+      "feature": "address_apps_30d",
+      "psi": 0.0,
+      "status": "STABLE",
+      "bins": 1
+    },
+    {
+      "feature": "hours_since_prev_device_app",
+      "psi": 0.0,
+      "status": "STABLE",
+      "bins": 1
+    },
+    {
+      "feature": "synthetic_identity_risk_flag",
+      "psi": 0.0,
+      "status": "STABLE",
+      "bins": 1
+    }
+  ]
+}

@@ -221,3 +221,20 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# FPD & Synthetic Identity Detection project artifacts
+.env
+.env.*
+.env.example
+*.pem
+*.key
+kaggle.json
+data/raw/
+data/processed/
+mlruns/
+mlartifacts/
+artifacts/*.joblib
+artifacts/*.onnx
+artifacts/*.parquet
+artifacts/cm_*.png
+server_rust/target/

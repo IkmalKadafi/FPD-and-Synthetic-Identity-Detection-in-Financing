@@ -1,0 +1,9 @@
+{
+  "model_name": "xgboost_fraud",
+  "family": "xgboost",
+  "onnx_path": "champion_model.onnx",
+  "samples_checked": 500,
+  "max_abs_diff": 1.7881393432617188e-07,
+  "mean_abs_diff": 3.616884350776672e-08,
+  "parity_passed": true
+}
